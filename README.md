@@ -117,6 +117,31 @@ flowchart LR
 - **결제 승인**: 낙찰 후 결제는 반드시 사용자가 직접 승인합니다.
 
 
+## 🛠️ 실행 방법
+
+이 저장소는 백엔드·AI와 프론트엔드 저장소를 서브모듈로 묶은 통합 저장소입니다. 서브모듈까지 함께 받아야 소스 코드가 모두 내려받아집니다.
+
+```bash
+git clone --recursive https://github.com/hamyeon/autique.git
+cd autique
+
+# 이미 --recursive 없이 받았다면
+git submodule update --init --recursive
+```
+
+| 구성 | 위치 | 실행 문서 |
+| --- | --- | --- |
+| 백엔드·AI (Spring Boot, MySQL, Redis, 크롤러) | [`autique-be-ai/`](https://github.com/hamyeon/autique-be-ai) | [시작하기](https://github.com/hamyeon/autique-be-ai#시작하기) — JDK 17, Docker, API 키 설정 후 `./gradlew bootRun` |
+| 프론트엔드 (React, Vite) | [`autique-fe/`](https://github.com/hamyeon/autique-fe) | [시작하기](https://github.com/hamyeon/autique-fe#시작하기) — `pnpm install` 후 `pnpm dev` |
+
+로컬 백엔드와 연결하려면 프론트엔드 `.env.local`에 `API_PROXY_TARGET=http://localhost:8080`, `VITE_MOCK=off`를 넣습니다.
+
+
+## 📝 회의록
+
+전체 회의 기록은 [meeting-log.md](meeting-log.md)에 날짜별로 정리되어 있습니다.
+
+
 ## ⚙️ Tech Stack
 
 <img width="3840" height="1800" alt="autique-tech-stack-2" src="https://github.com/user-attachments/assets/4a0b3325-aa86-409d-955b-5902d6c87eb0" />
